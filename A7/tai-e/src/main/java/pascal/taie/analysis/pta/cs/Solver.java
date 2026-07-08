@@ -62,6 +62,8 @@ import pascal.taie.language.classes.JField;
 import pascal.taie.language.classes.JMethod;
 import pascal.taie.language.type.Type;
 
+import java.util.List;
+
 class Solver {
 
     private static final Logger logger = LogManager.getLogger(Solver.class);
@@ -111,7 +113,10 @@ class Solver {
      * Processes new reachable context-sensitive method.
      */
     private void addReachable(CSMethod csMethod) {
-        // TODO - finish me
+        if (callGraph.addReachableMethod(csMethod)) {
+            StmtProcessor stmtProcessor = new StmtProcessor(csMethod);
+            csMethod.getMethod().getIR().forEach(stmt -> stmt.accept(stmtProcessor));
+        }
     }
 
     /**
@@ -128,22 +133,107 @@ class Solver {
             this.context = csMethod.getContext();
         }
 
-        // TODO - if you choose to implement addReachable()
-        //  via visitor pattern, then finish me
+        @Override
+        public Void visit(New stmt) {
+            // Choose a heap context for the allocation site, then seed pt(x).
+            Obj obj = heapModel.getObj(stmt);
+            Context heapContext = contextSelector.selectHeapContext(csMethod, obj);
+            CSObj csObj = csManager.getCSObj(heapContext, obj);
+            CSVar lhs = csManager.getCSVar(context, stmt.getLValue());
+            workList.addEntry(lhs, PointsToSetFactory.make(csObj));
+            return null;
+        }
+
+        @Override
+        public Void visit(Copy stmt) {
+            addPFGEdge(csManager.getCSVar(context, stmt.getRValue()),
+                    csManager.getCSVar(context, stmt.getLValue()));
+            return null;
+        }
+
+        @Override
+        public Void visit(LoadField stmt) {
+            if (stmt.isStatic()) {
+                JField field = stmt.getFieldRef().resolve();
+                addPFGEdge(csManager.getStaticField(field),
+                        csManager.getCSVar(context, stmt.getLValue()));
+            }
+            return null;
+        }
+
+        @Override
+        public Void visit(StoreField stmt) {
+            if (stmt.isStatic()) {
+                JField field = stmt.getFieldRef().resolve();
+                addPFGEdge(csManager.getCSVar(context, stmt.getRValue()),
+                        csManager.getStaticField(field));
+            }
+            return null;
+        }
+
+        @Override
+        public Void visit(Invoke stmt) {
+            if (stmt.isStatic()) {
+                JMethod callee = resolveCallee(null, stmt);
+                CSCallSite csCallSite = csManager.getCSCallSite(context, stmt);
+                Context calleeContext = contextSelector.selectContext(csCallSite, callee);
+                CSMethod csCallee = csManager.getCSMethod(calleeContext, callee);
+                if (callGraph.addEdge(
+                        new Edge<>(CallKind.STATIC, csCallSite, csCallee))) {
+                    addReachable(csCallee);
+                    linkArgsAndResult(csCallSite, calleeContext, callee);
+                }
+            }
+            return null;
+        }
     }
 
     /**
      * Adds an edge "source -> target" to the PFG.
      */
     private void addPFGEdge(Pointer source, Pointer target) {
-        // TODO - finish me
+        if (pointerFlowGraph.addEdge(source, target)) {
+            PointsToSet sourcePts = source.getPointsToSet();
+            if (sourcePts != null && !sourcePts.isEmpty()) {
+                workList.addEntry(target, sourcePts);
+            }
+        }
     }
 
     /**
      * Processes work-list entries until the work-list is empty.
      */
     private void analyze() {
-        // TODO - finish me
+        while (!workList.isEmpty()) {
+            WorkList.Entry entry = workList.pollEntry();
+            Pointer pointer = entry.pointer();
+            PointsToSet delta = propagate(pointer, entry.pointsToSet());
+            if (pointer instanceof CSVar csVar) {
+                Var var = csVar.getVar();
+                Context c = csVar.getContext();
+                for (CSObj csObj : delta) {
+                    for (StoreField store : var.getStoreFields()) { // var.f = y
+                        addPFGEdge(csManager.getCSVar(c, store.getRValue()),
+                                csManager.getInstanceField(csObj,
+                                        store.getFieldRef().resolve()));
+                    }
+                    for (LoadField load : var.getLoadFields()) { // y = var.f
+                        addPFGEdge(csManager.getInstanceField(csObj,
+                                        load.getFieldRef().resolve()),
+                                csManager.getCSVar(c, load.getLValue()));
+                    }
+                    for (StoreArray store : var.getStoreArrays()) { // var[*] = y
+                        addPFGEdge(csManager.getCSVar(c, store.getRValue()),
+                                csManager.getArrayIndex(csObj));
+                    }
+                    for (LoadArray load : var.getLoadArrays()) { // y = var[*]
+                        addPFGEdge(csManager.getArrayIndex(csObj),
+                                csManager.getCSVar(c, load.getLValue()));
+                    }
+                    processCall(csVar, csObj);
+                }
+            }
+        }
     }
 
     /**
@@ -151,8 +241,23 @@ class Solver {
      * returns the difference set of pointsToSet and pt(pointer).
      */
     private PointsToSet propagate(Pointer pointer, PointsToSet pointsToSet) {
-        // TODO - finish me
-        return null;
+        PointsToSet delta = PointsToSetFactory.make();
+        // Points-to sets are created lazily; initialize on first use.
+        if (pointer.getPointsToSet() == null) {
+            pointer.setPointsToSet(PointsToSetFactory.make());
+        }
+        PointsToSet ptn = pointer.getPointsToSet();
+        for (CSObj obj : pointsToSet) {
+            if (ptn.addObject(obj)) {
+                delta.addObject(obj);
+            }
+        }
+        if (!delta.isEmpty()) {
+            for (Pointer succ : pointerFlowGraph.getSuccsOf(pointer)) {
+                workList.addEntry(succ, delta);
+            }
+        }
+        return delta;
     }
 
     /**
@@ -162,7 +267,51 @@ class Solver {
      * @param recvObj set of new discovered objects pointed by the variable.
      */
     private void processCall(CSVar recv, CSObj recvObj) {
-        // TODO - finish me
+        Var var = recv.getVar();
+        Context callerContext = recv.getContext();
+        for (Invoke callSite : var.getInvokes()) {
+            JMethod callee = resolveCallee(recvObj, callSite);
+            CSCallSite csCallSite = csManager.getCSCallSite(callerContext, callSite);
+            // The receiver object participates in choosing the callee context.
+            Context calleeContext =
+                    contextSelector.selectContext(csCallSite, recvObj, callee);
+            CSMethod csCallee = csManager.getCSMethod(calleeContext, callee);
+            // Bind the receiver object to the callee's "this" (in callee ctx).
+            workList.addEntry(
+                    csManager.getCSVar(calleeContext, callee.getIR().getThis()),
+                    PointsToSetFactory.make(recvObj));
+            CallKind kind = CallGraphs.getCallKind(callSite);
+            if (callGraph.addEdge(new Edge<>(kind, csCallSite, csCallee))) {
+                addReachable(csCallee);
+                linkArgsAndResult(csCallSite, calleeContext, callee);
+            }
+        }
+    }
+
+    /**
+     * Connects the argument variables of a (context-sensitive) call site to the
+     * callee's parameters, and the callee's return variables to the result var,
+     * using the caller context for the call site and the callee context for the
+     * callee's local variables.
+     */
+    private void linkArgsAndResult(CSCallSite csCallSite,
+                                   Context calleeContext, JMethod callee) {
+        Invoke callSite = csCallSite.getCallSite();
+        Context callerContext = csCallSite.getContext();
+        InvokeExp invokeExp = callSite.getInvokeExp();
+        List<Var> args = invokeExp.getArgs();
+        List<Var> params = callee.getIR().getParams();
+        for (int i = 0; i < params.size(); i++) {
+            addPFGEdge(csManager.getCSVar(callerContext, args.get(i)),
+                    csManager.getCSVar(calleeContext, params.get(i)));
+        }
+        Var result = callSite.getResult();
+        if (result != null) {
+            CSVar csResult = csManager.getCSVar(callerContext, result);
+            for (Var ret : callee.getIR().getReturnVars()) {
+                addPFGEdge(csManager.getCSVar(calleeContext, ret), csResult);
+            }
+        }
     }
 
     /**

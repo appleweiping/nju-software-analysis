@@ -43,19 +43,28 @@ public class _2TypeSelector implements ContextSelector {
 
     @Override
     public Context selectContext(CSCallSite callSite, JMethod callee) {
-        // TODO - finish me
-        return null;
+        return callSite.getContext();
     }
 
     @Override
     public Context selectContext(CSCallSite callSite, CSObj recv, JMethod callee) {
-        // TODO - finish me
-        return null;
+        // 2-type: the last element of the receiver's heap context followed by
+        // the type in which the receiver was allocated.
+        Context heap = recv.getContext();
+        Type type = recv.getObject().getContainerType();
+        if (heap.getLength() == 0) {
+            return ListContext.make(type);
+        }
+        return ListContext.make(heap.getElementAt(heap.getLength() - 1), type);
     }
 
     @Override
     public Context selectHeapContext(CSMethod method, Obj obj) {
-        // TODO - finish me
-        return null;
+        // Heap context keeps the last (k-1 = 1) element of the method context.
+        Context ctx = method.getContext();
+        if (ctx.getLength() == 0) {
+            return getEmptyContext();
+        }
+        return ListContext.make(ctx.getElementAt(ctx.getLength() - 1));
     }
 }
