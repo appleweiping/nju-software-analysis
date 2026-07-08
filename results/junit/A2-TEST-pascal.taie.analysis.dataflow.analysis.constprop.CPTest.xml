@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pascal.taie.analysis.dataflow.analysis.constprop.CPTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-07-08T19:50:15" hostname="LAPTOP-3TQUS51M" time="52.81">
+  <properties/>
+  <testcase name="testSimpleChar" classname="pascal.taie.analysis.dataflow.analysis.constprop.CPTest" time="20.175"/>
+  <testcase name="testSimpleBinary" classname="pascal.taie.analysis.dataflow.analysis.constprop.CPTest" time="5.134"/>
+  <testcase name="testSimpleBranch" classname="pascal.taie.analysis.dataflow.analysis.constprop.CPTest" time="4.661"/>
+  <testcase name="testSimpleConstant" classname="pascal.taie.analysis.dataflow.analysis.constprop.CPTest" time="6.219"/>
+  <testcase name="testBranchConstant" classname="pascal.taie.analysis.dataflow.analysis.constprop.CPTest" time="4.392"/>
+  <testcase name="testAssign" classname="pascal.taie.analysis.dataflow.analysis.constprop.CPTest" time="6.525"/>
+  <testcase name="testInterprocedural" classname="pascal.taie.analysis.dataflow.analysis.constprop.CPTest" time="5.703"/>
+  <system-out><![CDATA[Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'SimpleChar' does not have main(String[]) method!
+10271 classes with 102693 methods in the world
+WorldBuilder finishes, elapsed time: 16.91s
+throw starts ...
+1 classes in scope (app) of class analyses
+4 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.41s
+cfg starts ...
+cfg finishes, elapsed time: 0.11s
+constprop starts ...
+constprop finishes, elapsed time: 0.14s
+process-result starts ...
+process-result finishes, elapsed time: 0.16s
+Tai-e finishes, elapsed time: 18.43s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'SimpleBinary' does not have main(String[]) method!
+10271 classes with 102695 methods in the world
+WorldBuilder finishes, elapsed time: 4.91s
+throw starts ...
+1 classes in scope (app) of class analyses
+6 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.01s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+constprop starts ...
+constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.01s
+Tai-e finishes, elapsed time: 5.13s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'SimpleBranch' does not have main(String[]) method!
+10271 classes with 102691 methods in the world
+WorldBuilder finishes, elapsed time: 4.57s
+throw starts ...
+1 classes in scope (app) of class analyses
+2 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.02s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+constprop starts ...
+constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.01s
+Tai-e finishes, elapsed time: 4.66s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'SimpleConstant' does not have main(String[]) method!
+10271 classes with 102692 methods in the world
+WorldBuilder finishes, elapsed time: 6.12s
+throw starts ...
+1 classes in scope (app) of class analyses
+3 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.00s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+constprop starts ...
+constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.00s
+Tai-e finishes, elapsed time: 6.22s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'BranchConstant' does not have main(String[]) method!
+10271 classes with 102692 methods in the world
+WorldBuilder finishes, elapsed time: 4.32s
+throw starts ...
+1 classes in scope (app) of class analyses
+3 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.01s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+constprop starts ...
+constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.00s
+Tai-e finishes, elapsed time: 4.39s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'Assign' does not have main(String[]) method!
+10271 classes with 102691 methods in the world
+WorldBuilder finishes, elapsed time: 6.44s
+throw starts ...
+1 classes in scope (app) of class analyses
+2 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.01s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+constprop starts ...
+constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.01s
+Tai-e finishes, elapsed time: 6.52s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'Interprocedural' does not have main(String[]) method!
+10271 classes with 102694 methods in the world
+WorldBuilder finishes, elapsed time: 5.63s
+throw starts ...
+1 classes in scope (app) of class analyses
+5 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.01s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+constprop starts ...
+constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.00s
+Tai-e finishes, elapsed time: 5.70s
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-07-08T23:05:11" hostname="LAPTOP-3TQUS51M" time="51.058">
+  <properties/>
+  <testcase name="testStaticFieldMultiStores" classname="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" time="15.75"/>
+  <testcase name="testObjSens" classname="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" time="4.497"/>
+  <testcase name="testArrayLoops" classname="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" time="4.678"/>
+  <testcase name="testInterprocedural2" classname="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" time="3.758"/>
+  <testcase name="testArray" classname="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" time="3.305"/>
+  <testcase name="testMultiStores" classname="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" time="5.268"/>
+  <testcase name="testArrayInter2" classname="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" time="3.437"/>
+  <testcase name="testStaticField" classname="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" time="4.232"/>
+  <testcase name="testInstanceField" classname="pascal.taie.analysis.dataflow.analysis.constprop.InterCPAliasTest" time="6.133"/>
+  <system-out><![CDATA[Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10271 classes with 102694 methods in the world
+WorldBuilder finishes, elapsed time: 12.82s
+throw starts ...
+1 classes in scope (app) of class analyses
+5 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.32s
+cfg starts ...
+cfg finishes, elapsed time: 0.06s
+cspta starts ...
+-------------- Pointer analysis statistics: --------------
+#var pointers:                9 (insens) / 9 (sens)
+#var points-to:               0 (insens) / 0 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           4 (insens) / 4 (sens)
+#call graph edges:            4 (insens) / 4 (sens)
+----------------------------------------
+cspta finishes, elapsed time: 0.53s
+cg starts ...
+cg finishes, elapsed time: 0.04s
+icfg starts ...
+icfg finishes, elapsed time: 0.10s
+inter-constprop starts ...
+inter-constprop finishes, elapsed time: 0.42s
+process-result starts ...
+process-result finishes, elapsed time: 0.03s
+Tai-e finishes, elapsed time: 14.76s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10273 classes with 102695 methods in the world
+WorldBuilder finishes, elapsed time: 4.17s
+throw starts ...
+3 classes in scope (app) of class analyses
+6 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.01s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+cspta starts ...
+-------------- Pointer analysis statistics: --------------
+#var pointers:                22 (insens) / 31 (sens)
+#var points-to:               28 (insens) / 28 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    2 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           6 (insens) / 13 (sens)
+#call graph edges:            10 (insens) / 12 (sens)
+----------------------------------------
+cspta finishes, elapsed time: 0.25s
+cg starts ...
+cg finishes, elapsed time: 0.00s
+icfg starts ...
+CFG of <java.lang.Object: void <init>()> is missing
+CFG of <java.lang.Object: void <init>()> is absent, try to fix this by adding option -scope=reachable
+CFG of <java.lang.Object: void <init>()> is missing
+icfg finishes, elapsed time: 0.00s
+inter-constprop starts ...
+inter-constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.00s
+Tai-e finishes, elapsed time: 4.50s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10271 classes with 102694 methods in the world
+WorldBuilder finishes, elapsed time: 4.54s
+throw starts ...
+1 classes in scope (app) of class analyses
+5 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.04s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+cspta starts ...
+-------------- Pointer analysis statistics: --------------
+#var pointers:                11 (insens) / 11 (sens)
+#var points-to:               3 (insens) / 3 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           4 (insens) / 4 (sens)
+#call graph edges:            3 (insens) / 3 (sens)
+----------------------------------------
+cspta finishes, elapsed time: 0.04s
+cg starts ...
+cg finishes, elapsed time: 0.00s
+icfg starts ...
+icfg finishes, elapsed time: 0.00s
+inter-constprop starts ...
+inter-constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.01s
+Tai-e finishes, elapsed time: 4.68s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10273 classes with 102697 methods in the world
+WorldBuilder finishes, elapsed time: 3.68s
+throw starts ...
+3 classes in scope (app) of class analyses
+8 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.00s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+cspta starts ...
+-------------- Pointer analysis statistics: --------------
+#var pointers:                21 (insens) / 22 (sens)
+#var points-to:               12 (insens) / 12 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           8 (insens) / 9 (sens)
+#call graph edges:            8 (insens) / 8 (sens)
+----------------------------------------
+cspta finishes, elapsed time: 0.02s
+cg starts ...
+cg finishes, elapsed time: 0.00s
+icfg starts ...
+CFG of <java.lang.Object: void <init>()> is absent, try to fix this by adding option -scope=reachable
+CFG of <java.lang.Object: void <init>()> is missing
+CFG of <java.lang.Object: void <init>()> is missing
+icfg finishes, elapsed time: 0.00s
+inter-constprop starts ...
+inter-constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.00s
+Tai-e finishes, elapsed time: 3.76s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10271 classes with 102691 methods in the world
+WorldBuilder finishes, elapsed time: 3.26s
+throw starts ...
+1 classes in scope (app) of class analyses
+2 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.00s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+cspta starts ...
+-------------- Pointer analysis statistics: --------------
+#var pointers:                15 (insens) / 15 (sens)
+#var points-to:               3 (insens) / 3 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           1 (insens) / 1 (sens)
+#call graph edges:            0 (insens) / 0 (sens)
+----------------------------------------
+cspta finishes, elapsed time: 0.00s
+cg starts ...
+cg finishes, elapsed time: 0.00s
+icfg starts ...
+icfg finishes, elapsed time: 0.00s
+inter-constprop starts ...
+inter-constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.00s
+Tai-e finishes, elapsed time: 3.30s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10272 classes with 102692 methods in the world
+WorldBuilder finishes, elapsed time: 5.20s
+throw starts ...
+2 classes in scope (app) of class analyses
+3 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.01s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+cspta starts ...
+-------------- Pointer analysis statistics: --------------
+#var pointers:                7 (insens) / 7 (sens)
+#var points-to:               4 (insens) / 4 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           3 (insens) / 3 (sens)
+#call graph edges:            2 (insens) / 2 (sens)
+----------------------------------------
+cspta finishes, elapsed time: 0.02s
+cg starts ...
+cg finishes, elapsed time: 0.00s
+icfg starts ...
+CFG of <java.lang.Object: void <init>()> is absent, try to fix this by adding option -scope=reachable
+CFG of <java.lang.Object: void <init>()> is missing
+icfg finishes, elapsed time: 0.00s
+inter-constprop starts ...
+inter-constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.00s
+Tai-e finishes, elapsed time: 5.27s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10271 classes with 102693 methods in the world
+WorldBuilder finishes, elapsed time: 3.39s
+throw starts ...
+1 classes in scope (app) of class analyses
+4 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.00s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+cspta starts ...
+-------------- Pointer analysis statistics: --------------
+#var pointers:                11 (insens) / 11 (sens)
+#var points-to:               3 (insens) / 3 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           3 (insens) / 3 (sens)
+#call graph edges:            2 (insens) / 2 (sens)
+----------------------------------------
+cspta finishes, elapsed time: 0.00s
+cg starts ...
+cg finishes, elapsed time: 0.00s
+icfg starts ...
+icfg finishes, elapsed time: 0.00s
+inter-constprop starts ...
+inter-constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.00s
+Tai-e finishes, elapsed time: 3.44s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10271 classes with 102691 methods in the world
+WorldBuilder finishes, elapsed time: 4.19s
+throw starts ...
+1 classes in scope (app) of class analyses
+2 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.00s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+cspta starts ...
+-------------- Pointer analysis statistics: --------------
+#var pointers:                2 (insens) / 2 (sens)
+#var points-to:               0 (insens) / 0 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           1 (insens) / 1 (sens)
+#call graph edges:            0 (insens) / 0 (sens)
+----------------------------------------
+cspta finishes, elapsed time: 0.00s
+cg starts ...
+cg finishes, elapsed time: 0.00s
+icfg starts ...
+icfg finishes, elapsed time: 0.00s
+inter-constprop starts ...
+inter-constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.00s
+Tai-e finishes, elapsed time: 4.23s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10272 classes with 102692 methods in the world
+WorldBuilder finishes, elapsed time: 6.01s
+throw starts ...
+2 classes in scope (app) of class analyses
+3 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.01s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+cspta starts ...
+-------------- Pointer analysis statistics: --------------
+#var pointers:                10 (insens) / 12 (sens)
+#var points-to:               8 (insens) / 8 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           3 (insens) / 5 (sens)
+#call graph edges:            3 (insens) / 4 (sens)
+----------------------------------------
+cspta finishes, elapsed time: 0.05s
+cg starts ...
+cg finishes, elapsed time: 0.00s
+icfg starts ...
+CFG of <java.lang.Object: void <init>()> is absent, try to fix this by adding option -scope=reachable
+CFG of <java.lang.Object: void <init>()> is missing
+icfg finishes, elapsed time: 0.00s
+inter-constprop starts ...
+inter-constprop finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.01s
+Tai-e finishes, elapsed time: 6.13s
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

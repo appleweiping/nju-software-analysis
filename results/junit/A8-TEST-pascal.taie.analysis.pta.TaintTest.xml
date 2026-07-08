@@ -1,0 +1,328 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pascal.taie.analysis.pta.TaintTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-07-08T23:21:15" hostname="LAPTOP-3TQUS51M" time="89.846">
+  <properties/>
+  <testcase name="testSimpleTaint" classname="pascal.taie.analysis.pta.TaintTest" time="27.181"/>
+  <testcase name="testTaintInList" classname="pascal.taie.analysis.pta.TaintTest" time="11.44"/>
+  <testcase name="testInterTaintTransfer" classname="pascal.taie.analysis.pta.TaintTest" time="10.679"/>
+  <testcase name="testStringAppend" classname="pascal.taie.analysis.pta.TaintTest" time="10.386"/>
+  <testcase name="testOneCallTaint" classname="pascal.taie.analysis.pta.TaintTest" time="9.85"/>
+  <testcase name="testArgToResult" classname="pascal.taie.analysis.pta.TaintTest" time="10.377"/>
+  <testcase name="testBaseToResult" classname="pascal.taie.analysis.pta.TaintTest" time="9.933"/>
+  <system-out><![CDATA[Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10272 classes with 102697 methods in the world
+WorldBuilder finishes, elapsed time: 18.88s
+class-dumper starts ...
+Dumping 2 classes to output ...
+class-dumper finishes, elapsed time: 0.34s
+cspta starts ...
+TaintConfig:
+sources:
+  <SourceSink: java.lang.String source()>(java.lang.String)
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>(java.lang.String)
+
+sinks:
+  <SourceSink: void sink(java.lang.String)>/0
+  <SourceSink: void sink(java.lang.String,int)>/0
+  <SourceSink: void sink(java.lang.String,java.lang.String)>/1
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>/0
+
+transfers:
+  <java.lang.StringBuilder: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: base -> result(java.lang.String)
+  <java.lang.String: char[] toCharArray()>: base -> result(char[])
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.String)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: 0 -> result(java.lang.String)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.Object)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.String: void <init>(char[])>: 0 -> base(java.lang.String)
+  <java.lang.StringBuffer: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.Object)>: 0 -> base(java.lang.StringBuffer)
+
+-------------- Pointer analysis statistics: --------------
+#var pointers:                18 (insens) / 18 (sens)
+#var points-to:               30 (insens) / 30 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           7 (insens) / 7 (sens)
+#call graph edges:            9 (insens) / 9 (sens)
+----------------------------------------
+Comparing taint flows with src\test\resources\pta\taint\SimpleTaint-cspta-expected.txt ...
+cspta finishes, elapsed time: 2.04s
+Tai-e finishes, elapsed time: 22.62s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10273 classes with 102701 methods in the world
+WorldBuilder finishes, elapsed time: 11.00s
+class-dumper starts ...
+Dumping 3 classes to output ...
+class-dumper finishes, elapsed time: 0.18s
+cspta starts ...
+TaintConfig:
+sources:
+  <SourceSink: java.lang.String source()>(java.lang.String)
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>(java.lang.String)
+
+sinks:
+  <SourceSink: void sink(java.lang.String)>/0
+  <SourceSink: void sink(java.lang.String,int)>/0
+  <SourceSink: void sink(java.lang.String,java.lang.String)>/1
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>/0
+
+transfers:
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.String)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.Object)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.String: char[] toCharArray()>: base -> result(char[])
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.Object)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: base -> result(java.lang.String)
+  <java.lang.String: void <init>(char[])>: 0 -> base(java.lang.String)
+  <java.lang.StringBuffer: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: 0 -> result(java.lang.String)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.StringBuilder: java.lang.String toString()>: base -> result(java.lang.String)
+
+-------------- Pointer analysis statistics: --------------
+#var pointers:                39 (insens) / 67 (sens)
+#var points-to:               54 (insens) / 68 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    4 (sens)
+#array points-to:             6 (sens)
+#reachable methods:           9 (insens) / 17 (sens)
+#call graph edges:            14 (insens) / 17 (sens)
+----------------------------------------
+Comparing taint flows with src\test\resources\pta\taint\TaintInList-cspta-expected.txt ...
+cspta finishes, elapsed time: 0.18s
+Tai-e finishes, elapsed time: 11.44s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10272 classes with 102698 methods in the world
+WorldBuilder finishes, elapsed time: 9.30s
+class-dumper starts ...
+Dumping 2 classes to output ...
+class-dumper finishes, elapsed time: 0.02s
+cspta starts ...
+TaintConfig:
+sources:
+  <SourceSink: java.lang.String source()>(java.lang.String)
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>(java.lang.String)
+
+sinks:
+  <SourceSink: void sink(java.lang.String)>/0
+  <SourceSink: void sink(java.lang.String,int)>/0
+  <SourceSink: void sink(java.lang.String,java.lang.String)>/1
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>/0
+
+transfers:
+  <java.lang.String: void <init>(char[])>: 0 -> base(java.lang.String)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.StringBuilder: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: 0 -> result(java.lang.String)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: base -> result(java.lang.String)
+  <java.lang.String: char[] toCharArray()>: base -> result(char[])
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.Object)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.Object)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.String)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.StringBuffer: java.lang.String toString()>: base -> result(java.lang.String)
+
+-------------- Pointer analysis statistics: --------------
+#var pointers:                526 (insens) / 1674 (sens)
+#var points-to:               569 (insens) / 1738 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    298 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           91 (insens) / 331 (sens)
+#call graph edges:            196 (insens) / 593 (sens)
+----------------------------------------
+Comparing taint flows with src\test\resources\pta\taint\InterTaintTransfer-cspta-expected.txt ...
+cspta finishes, elapsed time: 1.29s
+Tai-e finishes, elapsed time: 10.68s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10272 classes with 102700 methods in the world
+WorldBuilder finishes, elapsed time: 9.69s
+class-dumper starts ...
+Dumping 2 classes to output ...
+class-dumper finishes, elapsed time: 0.04s
+cspta starts ...
+TaintConfig:
+sources:
+  <SourceSink: java.lang.String source()>(java.lang.String)
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>(java.lang.String)
+
+sinks:
+  <SourceSink: void sink(java.lang.String)>/0
+  <SourceSink: void sink(java.lang.String,int)>/0
+  <SourceSink: void sink(java.lang.String,java.lang.String)>/1
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>/0
+
+transfers:
+  <java.lang.StringBuilder: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: base -> result(java.lang.String)
+  <java.lang.StringBuffer: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.Object)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: 0 -> result(java.lang.String)
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.Object)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.String: void <init>(char[])>: 0 -> base(java.lang.String)
+  <java.lang.String: char[] toCharArray()>: base -> result(char[])
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.String)>: 0 -> base(java.lang.StringBuffer)
+
+-------------- Pointer analysis statistics: --------------
+#var pointers:                489 (insens) / 489 (sens)
+#var points-to:               807 (insens) / 807 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    105 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           86 (insens) / 86 (sens)
+#call graph edges:            189 (insens) / 189 (sens)
+----------------------------------------
+Comparing taint flows with src\test\resources\pta\taint\StringAppend-cspta-expected.txt ...
+cspta finishes, elapsed time: 0.58s
+Tai-e finishes, elapsed time: 10.38s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10272 classes with 102698 methods in the world
+WorldBuilder finishes, elapsed time: 9.68s
+class-dumper starts ...
+Dumping 2 classes to output ...
+class-dumper finishes, elapsed time: 0.02s
+cspta starts ...
+TaintConfig:
+sources:
+  <SourceSink: java.lang.String source()>(java.lang.String)
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>(java.lang.String)
+
+sinks:
+  <SourceSink: void sink(java.lang.String)>/0
+  <SourceSink: void sink(java.lang.String,int)>/0
+  <SourceSink: void sink(java.lang.String,java.lang.String)>/1
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>/0
+
+transfers:
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.Object)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.Object)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.StringBuffer: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: base -> result(java.lang.String)
+  <java.lang.String: void <init>(char[])>: 0 -> base(java.lang.String)
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.String)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.StringBuilder: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: 0 -> result(java.lang.String)
+  <java.lang.String: char[] toCharArray()>: base -> result(char[])
+
+-------------- Pointer analysis statistics: --------------
+#var pointers:                15 (insens) / 19 (sens)
+#var points-to:               21 (insens) / 21 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    0 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           6 (insens) / 8 (sens)
+#call graph edges:            7 (insens) / 8 (sens)
+----------------------------------------
+Comparing taint flows with src\test\resources\pta\taint\OneCallTaint-cspta-expected.txt ...
+cspta finishes, elapsed time: 0.08s
+Tai-e finishes, elapsed time: 9.85s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10272 classes with 102697 methods in the world
+WorldBuilder finishes, elapsed time: 9.71s
+class-dumper starts ...
+Dumping 2 classes to output ...
+class-dumper finishes, elapsed time: 0.03s
+cspta starts ...
+TaintConfig:
+sources:
+  <SourceSink: java.lang.String source()>(java.lang.String)
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>(java.lang.String)
+
+sinks:
+  <SourceSink: void sink(java.lang.String)>/0
+  <SourceSink: void sink(java.lang.String,int)>/0
+  <SourceSink: void sink(java.lang.String,java.lang.String)>/1
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>/0
+
+transfers:
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.String)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.StringBuffer: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.Object)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.StringBuilder: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.String: void <init>(char[])>: 0 -> base(java.lang.String)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.Object)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: base -> result(java.lang.String)
+  <java.lang.String: char[] toCharArray()>: base -> result(char[])
+  <java.lang.String: java.lang.String concat(java.lang.String)>: 0 -> result(java.lang.String)
+
+-------------- Pointer analysis statistics: --------------
+#var pointers:                518 (insens) / 518 (sens)
+#var points-to:               686 (insens) / 686 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    81 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           90 (insens) / 90 (sens)
+#call graph edges:            189 (insens) / 189 (sens)
+----------------------------------------
+Comparing taint flows with src\test\resources\pta\taint\ArgToResult-cspta-expected.txt ...
+cspta finishes, elapsed time: 0.59s
+Tai-e finishes, elapsed time: 10.38s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+10272 classes with 102697 methods in the world
+WorldBuilder finishes, elapsed time: 9.46s
+class-dumper starts ...
+Dumping 2 classes to output ...
+class-dumper finishes, elapsed time: 0.01s
+cspta starts ...
+TaintConfig:
+sources:
+  <SourceSink: java.lang.String source()>(java.lang.String)
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>(java.lang.String)
+
+sinks:
+  <SourceSink: void sink(java.lang.String)>/0
+  <SourceSink: void sink(java.lang.String,int)>/0
+  <SourceSink: void sink(java.lang.String,java.lang.String)>/1
+  <SourceSink: java.lang.String sourceAndSink(java.lang.String,java.lang.String)>/0
+
+transfers:
+  <java.lang.String: char[] toCharArray()>: base -> result(char[])
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.String)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.StringBuilder: java.lang.StringBuilder append(java.lang.Object)>: 0 -> base(java.lang.StringBuilder)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: 0 -> result(java.lang.String)
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.String)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.StringBuffer: java.lang.String toString()>: base -> result(java.lang.String)
+  <java.lang.String: java.lang.String concat(java.lang.String)>: base -> result(java.lang.String)
+  <java.lang.String: void <init>(char[])>: 0 -> base(java.lang.String)
+  <java.lang.StringBuffer: java.lang.StringBuffer append(java.lang.Object)>: 0 -> base(java.lang.StringBuffer)
+  <java.lang.StringBuilder: java.lang.String toString()>: base -> result(java.lang.String)
+
+-------------- Pointer analysis statistics: --------------
+#var pointers:                518 (insens) / 518 (sens)
+#var points-to:               686 (insens) / 686 (sens)
+#static field points-to:      0 (sens)
+#instance field points-to:    81 (sens)
+#array points-to:             0 (sens)
+#reachable methods:           90 (insens) / 90 (sens)
+#call graph edges:            189 (insens) / 189 (sens)
+----------------------------------------
+Comparing taint flows with src\test\resources\pta\taint\BaseToResult-cspta-expected.txt ...
+cspta finishes, elapsed time: 0.40s
+Tai-e finishes, elapsed time: 9.93s
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

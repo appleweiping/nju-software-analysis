@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="pascal.taie.analysis.dataflow.analysis.LiveVarTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-07-08T22:10:54" hostname="LAPTOP-3TQUS51M" time="45.747">
+  <properties/>
+  <testcase name="Array" classname="pascal.taie.analysis.dataflow.analysis.LiveVarTest" time="22.98"/>
+  <testcase name="testBranchLoop" classname="pascal.taie.analysis.dataflow.analysis.LiveVarTest" time="7.569"/>
+  <testcase name="Fibonacci" classname="pascal.taie.analysis.dataflow.analysis.LiveVarTest" time="5.021"/>
+  <testcase name="Reference" classname="pascal.taie.analysis.dataflow.analysis.LiveVarTest" time="3.821"/>
+  <testcase name="testAssign" classname="pascal.taie.analysis.dataflow.analysis.LiveVarTest" time="3.592"/>
+  <testcase name="testBranch" classname="pascal.taie.analysis.dataflow.analysis.LiveVarTest" time="2.762"/>
+  <system-out><![CDATA[Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'Array' does not have main(String[]) method!
+10271 classes with 102691 methods in the world
+WorldBuilder finishes, elapsed time: 17.97s
+throw starts ...
+1 classes in scope (app) of class analyses
+2 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.52s
+cfg starts ...
+cfg finishes, elapsed time: 0.14s
+livevar starts ...
+livevar finishes, elapsed time: 0.35s
+process-result starts ...
+process-result finishes, elapsed time: 0.15s
+Tai-e finishes, elapsed time: 19.89s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'BranchLoop' does not have main(String[]) method!
+10271 classes with 102692 methods in the world
+WorldBuilder finishes, elapsed time: 7.31s
+throw starts ...
+1 classes in scope (app) of class analyses
+3 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.02s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+livevar starts ...
+livevar finishes, elapsed time: 0.02s
+process-result starts ...
+process-result finishes, elapsed time: 0.09s
+Tai-e finishes, elapsed time: 7.57s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'Fibonacci' does not have main(String[]) method!
+10271 classes with 102691 methods in the world
+WorldBuilder finishes, elapsed time: 4.85s
+throw starts ...
+1 classes in scope (app) of class analyses
+2 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.00s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+livevar starts ...
+livevar finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.06s
+Tai-e finishes, elapsed time: 5.02s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'Reference' does not have main(String[]) method!
+10274 classes with 102695 methods in the world
+WorldBuilder finishes, elapsed time: 3.72s
+throw starts ...
+4 classes in scope (app) of class analyses
+6 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.02s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+livevar starts ...
+livevar finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.03s
+Tai-e finishes, elapsed time: 3.82s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'Assign' does not have main(String[]) method!
+10271 classes with 102691 methods in the world
+WorldBuilder finishes, elapsed time: 3.51s
+throw starts ...
+1 classes in scope (app) of class analyses
+2 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.00s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+livevar starts ...
+livevar finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.04s
+Tai-e finishes, elapsed time: 3.59s
+Tai-e starts ...
+Writing options to output\options.yml
+Writing analysis plan to output\tai-e-plan.yml
+WorldBuilder starts ...
+Warning: main class 'Branch' does not have main(String[]) method!
+10271 classes with 102691 methods in the world
+WorldBuilder finishes, elapsed time: 2.69s
+throw starts ...
+1 classes in scope (app) of class analyses
+2 methods in scope (app) of method analyses
+throw finishes, elapsed time: 0.00s
+cfg starts ...
+cfg finishes, elapsed time: 0.00s
+livevar starts ...
+livevar finishes, elapsed time: 0.00s
+process-result starts ...
+process-result finishes, elapsed time: 0.03s
+Tai-e finishes, elapsed time: 2.76s
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>
