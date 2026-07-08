@@ -1,0 +1,22 @@
+# Build / IDE artifacts
+.idea/
+.gradle/
+build/
+out/
+output/
+sootOutput/
+*.class
+
+# Tai-e analysis dumps
+**/output/
+**/*-dump.txt
+
+# Large bundled Java 8 runtime (only needed for the CLI `-java 8` fallback path;
+# the verified build uses a JDK 17 toolchain with `-pp`, which does not need it).
+# Downloadable on demand; see README "How to run".
+lib/rt.jar
+**/java-benchmarks/
+
+# OS junk
+.DS_Store
+Thumbs.db
