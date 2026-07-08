@@ -43,19 +43,36 @@ public class _2CallSelector implements ContextSelector {
 
     @Override
     public Context selectContext(CSCallSite callSite, JMethod callee) {
-        // TODO - finish me
-        return null;
+        return makeCallContext(callSite);
     }
 
     @Override
     public Context selectContext(CSCallSite callSite, CSObj recv, JMethod callee) {
-        // TODO - finish me
-        return null;
+        return makeCallContext(callSite);
     }
 
     @Override
     public Context selectHeapContext(CSMethod method, Obj obj) {
-        // TODO - finish me
-        return null;
+        // Heap context keeps the last (k-1 = 1) call site of the allocating
+        // method's context.
+        Context ctx = method.getContext();
+        if (ctx.getLength() == 0) {
+            return getEmptyContext();
+        }
+        return ListContext.make(ctx.getElementAt(ctx.getLength() - 1));
+    }
+
+    /**
+     * Builds a 2-call-site context: the most recent element of the caller's
+     * context followed by the current call site.
+     */
+    private Context makeCallContext(CSCallSite callSite) {
+        Context caller = callSite.getContext();
+        Invoke current = callSite.getCallSite();
+        if (caller.getLength() == 0) {
+            return ListContext.make(current);
+        }
+        return ListContext.make(
+                caller.getElementAt(caller.getLength() - 1), current);
     }
 }
