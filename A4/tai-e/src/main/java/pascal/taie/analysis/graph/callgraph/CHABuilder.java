@@ -31,6 +31,7 @@ import pascal.taie.language.classes.JMethod;
 import pascal.taie.language.classes.Subsignature;
 
 import java.util.ArrayDeque;
+import java.util.HashSet;
 import java.util.Queue;
 import java.util.Set;
 
@@ -50,7 +51,26 @@ class CHABuilder implements CGBuilder<Invoke, JMethod> {
     private CallGraph<Invoke, JMethod> buildCallGraph(JMethod entry) {
         DefaultCallGraph callGraph = new DefaultCallGraph();
         callGraph.addEntryMethod(entry);
-        // TODO - finish me
+        // Standard CHA reachability fixpoint (Tai-e / lecture algorithm):
+        // process each newly-reachable method, resolve every call site it
+        // contains, and enqueue the resolved callees.
+        Queue<JMethod> workList = new ArrayDeque<>();
+        workList.add(entry);
+        while (!workList.isEmpty()) {
+            JMethod method = workList.poll();
+            // addReachableMethod returns false if already processed, which
+            // both marks the method reachable and populates its call sites.
+            if (!callGraph.addReachableMethod(method)) {
+                continue;
+            }
+            for (Invoke callSite : callGraph.getCallSitesIn(method)) {
+                CallKind kind = CallGraphs.getCallKind(callSite);
+                for (JMethod callee : resolve(callSite)) {
+                    callGraph.addEdge(new Edge<>(kind, callSite, callee));
+                    workList.add(callee);
+                }
+            }
+        }
         return callGraph;
     }
 
@@ -58,8 +78,38 @@ class CHABuilder implements CGBuilder<Invoke, JMethod> {
      * Resolves call targets (callees) of a call site via CHA.
      */
     private Set<JMethod> resolve(Invoke callSite) {
-        // TODO - finish me
-        return null;
+        Set<JMethod> targets = new HashSet<>();
+        MethodRef ref = callSite.getMethodRef();
+        Subsignature subsignature = ref.getSubsignature();
+        JClass declaringClass = ref.getDeclaringClass();
+        switch (CallGraphs.getCallKind(callSite)) {
+            case STATIC ->
+                // Static call: the declared method itself is the sole target.
+                    targets.add(declaringClass.getDeclaredMethod(subsignature));
+            case SPECIAL ->
+                // Special call (private / constructor / super): dispatch from
+                // the declaring class of the reference.
+                    targets.add(dispatch(declaringClass, subsignature));
+            case VIRTUAL, INTERFACE -> {
+                // Virtual / interface call: every subtype of the declared
+                // receiver type may be the runtime type, so dispatch from each.
+                Queue<JClass> queue = new ArrayDeque<>();
+                queue.add(declaringClass);
+                while (!queue.isEmpty()) {
+                    JClass c = queue.poll();
+                    targets.add(dispatch(c, subsignature));
+                    if (c.isInterface()) {
+                        queue.addAll(hierarchy.getDirectSubinterfacesOf(c));
+                        queue.addAll(hierarchy.getDirectImplementorsOf(c));
+                    } else {
+                        queue.addAll(hierarchy.getDirectSubclassesOf(c));
+                    }
+                }
+            }
+        }
+        // dispatch / getDeclaredMethod may yield null when no method matches.
+        targets.remove(null);
+        return targets;
     }
 
     /**
@@ -69,7 +119,15 @@ class CHABuilder implements CGBuilder<Invoke, JMethod> {
      * can be found.
      */
     private JMethod dispatch(JClass jclass, Subsignature subsignature) {
-        // TODO - finish me
-        return null;
+        if (jclass == null) {
+            return null;
+        }
+        JMethod method = jclass.getDeclaredMethod(subsignature);
+        // A concrete (non-abstract) declared method wins; otherwise keep
+        // walking up the superclass chain.
+        if (method != null && !method.isAbstract()) {
+            return method;
+        }
+        return dispatch(jclass.getSuperClass(), subsignature);
     }
 }

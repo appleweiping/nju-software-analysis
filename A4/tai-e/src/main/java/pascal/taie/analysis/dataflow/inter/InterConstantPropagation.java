@@ -24,6 +24,7 @@ package pascal.taie.analysis.dataflow.inter;
 
 import pascal.taie.analysis.dataflow.analysis.constprop.CPFact;
 import pascal.taie.analysis.dataflow.analysis.constprop.ConstantPropagation;
+import pascal.taie.analysis.dataflow.analysis.constprop.Value;
 import pascal.taie.analysis.graph.cfg.CFG;
 import pascal.taie.analysis.graph.cfg.CFGBuilder;
 import pascal.taie.analysis.graph.icfg.CallEdge;
@@ -37,6 +38,8 @@ import pascal.taie.ir.exp.Var;
 import pascal.taie.ir.stmt.Invoke;
 import pascal.taie.ir.stmt.Stmt;
 import pascal.taie.language.classes.JMethod;
+
+import java.util.List;
 
 /**
  * Implementation of interprocedural constant propagation for int values.
@@ -76,37 +79,67 @@ public class InterConstantPropagation extends
 
     @Override
     protected boolean transferCallNode(Stmt stmt, CPFact in, CPFact out) {
-        // TODO - finish me
-        return false;
+        // At a call node the value of the LHS is contributed by the callee via
+        // the return edge, so the node transfer itself is the identity.
+        return out.copyFrom(in);
     }
 
     @Override
     protected boolean transferNonCallNode(Stmt stmt, CPFact in, CPFact out) {
-        // TODO - finish me
-        return false;
+        // Non-call nodes behave exactly like the intra-procedural analysis.
+        return cp.transferNode(stmt, in, out);
     }
 
     @Override
     protected CPFact transferNormalEdge(NormalEdge<Stmt> edge, CPFact out) {
-        // TODO - finish me
-        return null;
+        // Normal intra-procedural edges do not alter the fact.
+        return out;
     }
 
     @Override
     protected CPFact transferCallToReturnEdge(CallToReturnEdge<Stmt> edge, CPFact out) {
-        // TODO - finish me
-        return null;
+        // The call-to-return edge carries all local facts across the call site,
+        // except the value of the variable it defines (that flows in via the
+        // return edge instead).
+        CPFact result = out.copy();
+        Var lhs = ((Invoke) edge.getSource()).getResult();
+        if (lhs != null) {
+            result.remove(lhs);
+        }
+        return result;
     }
 
     @Override
     protected CPFact transferCallEdge(CallEdge<Stmt> edge, CPFact callSiteOut) {
-        // TODO - finish me
-        return null;
+        // Bind actual argument values (at the call site) to the callee's
+        // formal parameters; nothing else of the caller flows into the callee.
+        JMethod callee = edge.getCallee();
+        InvokeExp invokeExp = ((Invoke) edge.getSource()).getInvokeExp();
+        List<Var> args = invokeExp.getArgs();
+        List<Var> params = callee.getIR().getParams();
+        CPFact result = new CPFact();
+        for (int i = 0; i < params.size(); i++) {
+            Var param = params.get(i);
+            if (ConstantPropagation.canHoldInt(param)) {
+                result.update(param, callSiteOut.get(args.get(i)));
+            }
+        }
+        return result;
     }
 
     @Override
     protected CPFact transferReturnEdge(ReturnEdge<Stmt> edge, CPFact returnOut) {
-        // TODO - finish me
-        return null;
+        // Propagate the callee's returned value(s) to the variable defined by
+        // the call site, meeting all possible return variables together.
+        CPFact result = new CPFact();
+        Var lhs = ((Invoke) edge.getCallSite()).getResult();
+        if (lhs != null && ConstantPropagation.canHoldInt(lhs)) {
+            Value retValue = Value.getUndef();
+            for (Var retVar : edge.getReturnVars()) {
+                retValue = cp.meetValue(retValue, returnOut.get(retVar));
+            }
+            result.update(lhs, retValue);
+        }
+        return result;
     }
 }
