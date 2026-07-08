@@ -43,6 +43,7 @@ import pascal.taie.ir.stmt.StmtVisitor;
 import pascal.taie.ir.stmt.StoreArray;
 import pascal.taie.ir.stmt.StoreField;
 import pascal.taie.language.classes.ClassHierarchy;
+import pascal.taie.language.classes.JField;
 import pascal.taie.language.classes.JMethod;
 import pascal.taie.util.AnalysisException;
 import pascal.taie.language.type.Type;
@@ -96,29 +97,119 @@ class Solver {
      * Processes new reachable method.
      */
     private void addReachable(JMethod method) {
-        // TODO - finish me
+        // Mark the method reachable (once) and process each of its statements
+        // through the visitor, which seeds allocations and PFG edges.
+        if (callGraph.addReachableMethod(method)) {
+            method.getIR().forEach(stmt -> stmt.accept(stmtProcessor));
+        }
     }
 
     /**
      * Processes statements in new reachable methods.
      */
     private class StmtProcessor implements StmtVisitor<Void> {
-        // TODO - if you choose to implement addReachable()
-        //  via visitor pattern, then finish me
+
+        @Override
+        public Void visit(New stmt) {
+            // x = new T(): pt(x) gains the allocation-site object.
+            Obj obj = heapModel.getObj(stmt);
+            workList.addEntry(pointerFlowGraph.getVarPtr(stmt.getLValue()),
+                    new PointsToSet(obj));
+            return null;
+        }
+
+        @Override
+        public Void visit(Copy stmt) {
+            // x = y: PFG edge y -> x.
+            addPFGEdge(pointerFlowGraph.getVarPtr(stmt.getRValue()),
+                    pointerFlowGraph.getVarPtr(stmt.getLValue()));
+            return null;
+        }
+
+        @Override
+        public Void visit(LoadField stmt) {
+            // Only static fields are handled here; instance fields are handled
+            // on-the-fly in analyze() once the base's points-to set is known.
+            if (stmt.isStatic()) {
+                JField field = stmt.getFieldRef().resolve();
+                addPFGEdge(pointerFlowGraph.getStaticField(field),
+                        pointerFlowGraph.getVarPtr(stmt.getLValue()));
+            }
+            return null;
+        }
+
+        @Override
+        public Void visit(StoreField stmt) {
+            if (stmt.isStatic()) {
+                JField field = stmt.getFieldRef().resolve();
+                addPFGEdge(pointerFlowGraph.getVarPtr(stmt.getRValue()),
+                        pointerFlowGraph.getStaticField(field));
+            }
+            return null;
+        }
+
+        @Override
+        public Void visit(Invoke stmt) {
+            // Only static calls can be resolved statically; instance calls are
+            // resolved in processCall when receiver objects appear.
+            if (stmt.isStatic()) {
+                JMethod callee = resolveCallee(null, stmt);
+                if (callGraph.addEdge(new Edge<>(CallKind.STATIC, stmt, callee))) {
+                    addReachable(callee);
+                    linkArgsAndResult(stmt, callee);
+                }
+            }
+            return null;
+        }
     }
 
     /**
      * Adds an edge "source -> target" to the PFG.
      */
     private void addPFGEdge(Pointer source, Pointer target) {
-        // TODO - finish me
+        // A new edge immediately transfers the source's current points-to set.
+        if (pointerFlowGraph.addEdge(source, target)) {
+            if (!source.getPointsToSet().isEmpty()) {
+                workList.addEntry(target, source.getPointsToSet());
+            }
+        }
     }
 
     /**
      * Processes work-list entries until the work-list is empty.
      */
     private void analyze() {
-        // TODO - finish me
+        while (!workList.isEmpty()) {
+            WorkList.Entry entry = workList.pollEntry();
+            Pointer pointer = entry.pointer();
+            PointsToSet delta = propagate(pointer, entry.pointsToSet());
+            if (pointer instanceof VarPtr varPtr) {
+                Var var = varPtr.getVar();
+                for (Obj obj : delta) {
+                    // Instance stores/loads and array stores/loads become
+                    // concrete PFG edges once we know an object the base holds.
+                    for (StoreField store : var.getStoreFields()) { // var.f = y
+                        addPFGEdge(pointerFlowGraph.getVarPtr(store.getRValue()),
+                                pointerFlowGraph.getInstanceField(obj,
+                                        store.getFieldRef().resolve()));
+                    }
+                    for (LoadField load : var.getLoadFields()) { // y = var.f
+                        addPFGEdge(pointerFlowGraph.getInstanceField(obj,
+                                        load.getFieldRef().resolve()),
+                                pointerFlowGraph.getVarPtr(load.getLValue()));
+                    }
+                    for (StoreArray store : var.getStoreArrays()) { // var[*] = y
+                        addPFGEdge(pointerFlowGraph.getVarPtr(store.getRValue()),
+                                pointerFlowGraph.getArrayIndex(obj));
+                    }
+                    for (LoadArray load : var.getLoadArrays()) { // y = var[*]
+                        addPFGEdge(pointerFlowGraph.getArrayIndex(obj),
+                                pointerFlowGraph.getVarPtr(load.getLValue()));
+                    }
+                    processCall(var, obj);
+                }
+            }
+        }
     }
 
     /**
@@ -126,8 +217,18 @@ class Solver {
      * returns the difference set of pointsToSet and pt(pointer).
      */
     private PointsToSet propagate(Pointer pointer, PointsToSet pointsToSet) {
-        // TODO - finish me
-        return null;
+        PointsToSet delta = new PointsToSet();
+        for (Obj obj : pointsToSet) {
+            if (pointer.getPointsToSet().addObject(obj)) {
+                delta.addObject(obj);
+            }
+        }
+        if (!delta.isEmpty()) {
+            for (Pointer succ : pointerFlowGraph.getSuccsOf(pointer)) {
+                workList.addEntry(succ, delta);
+            }
+        }
+        return delta;
     }
 
     /**
@@ -137,7 +238,39 @@ class Solver {
      * @param recv a new discovered object pointed by the variable.
      */
     private void processCall(Var var, Obj recv) {
-        // TODO - finish me
+        for (Invoke callSite : var.getInvokes()) {
+            JMethod callee = resolveCallee(recv, callSite);
+            // Bind the receiver object to the callee's "this" variable.
+            workList.addEntry(
+                    pointerFlowGraph.getVarPtr(callee.getIR().getThis()),
+                    new PointsToSet(recv));
+            if (callGraph.addEdge(new Edge<>(
+                    CallGraphs.getCallKind(callSite), callSite, callee))) {
+                addReachable(callee);
+                linkArgsAndResult(callSite, callee);
+            }
+        }
+    }
+
+    /**
+     * Connects the argument variables of a call site to the callee's
+     * parameters, and the callee's return variables to the call site's result.
+     */
+    private void linkArgsAndResult(Invoke callSite, JMethod callee) {
+        InvokeExp invokeExp = callSite.getInvokeExp();
+        List<Var> args = invokeExp.getArgs();
+        List<Var> params = callee.getIR().getParams();
+        for (int i = 0; i < params.size(); i++) {
+            addPFGEdge(pointerFlowGraph.getVarPtr(args.get(i)),
+                    pointerFlowGraph.getVarPtr(params.get(i)));
+        }
+        Var result = callSite.getResult();
+        if (result != null) {
+            for (Var ret : callee.getIR().getReturnVars()) {
+                addPFGEdge(pointerFlowGraph.getVarPtr(ret),
+                        pointerFlowGraph.getVarPtr(result));
+            }
+        }
     }
 
     /**
